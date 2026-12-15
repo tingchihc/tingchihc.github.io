@@ -90,48 +90,18 @@
 
 <h3 id="slides">Slides</h3>
 <style>
-  .msi-deck { border: 1px solid var(--global-divider-color); border-radius: 8px; overflow: hidden; margin: 1rem 0 .5rem; background: #fff; }
-  .msi-deck .stage { position: relative; aspect-ratio: 16 / 9; }
-  .msi-deck .stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .msi-deck .nav-btn { position: absolute; top: 0; bottom: 0; width: 18%; border: 0; background: transparent; cursor: pointer; font-size: 2rem; color: rgba(0,0,0,.25); }
-  .msi-deck .nav-btn:hover { color: var(--global-theme-color); background: rgba(0,0,0,.03); }
-  .msi-deck .prev { left: 0; } .msi-deck .next { right: 0; }
-  .msi-deck .bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem .9rem; border-top: 1px solid var(--global-divider-color); background: var(--global-bg-color); font-size: .85rem; color: var(--global-text-color); }
-  .msi-deck .bar input[type=range] { flex: 1; accent-color: var(--global-theme-color); }
+  .msi-deck { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--global-divider-color); border-radius: 8px; overflow: hidden; margin: 1rem 0 .5rem; background: #000; }
+  .msi-deck iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .msi-deck-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .85rem; color: var(--global-text-color-light); }
 </style>
-<div class="msi-deck" id="msi-deck" tabindex="0" aria-label="Slide viewer">
-  <div class="stage">
-    <img id="msi-slide" src="/assets/img/multisensory_intelligence/slide-01.jpg" alt="Slide 1">
-    <button class="nav-btn prev" aria-label="Previous slide">&#8249;</button>
-    <button class="nav-btn next" aria-label="Next slide">&#8250;</button>
-  </div>
-  <div class="bar">
-    <span id="msi-count">1 / 19</span>
-    <input type="range" id="msi-range" min="1" max="19" value="1" aria-label="Go to slide">
-    <a href="/assets/pdf/multisensory_intelligence_slides.pdf" target="_blank" rel="noopener">PDF &#8599;</a>
-  </div>
+<div class="msi-deck">
+  <iframe src="/assets/keynote/multisensory_intelligence/index.html" title="A Vision for Multisensory Intelligence — slides" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>
 </div>
-<p style="font-size:.85rem;color:var(--global-text-color-light)">Click the left/right side of the slide or use the arrow keys to navigate.</p>
-<script>
-(function () {
-  var N = 19, i = 1, deck = document.getElementById('msi-deck'), img = document.getElementById('msi-slide'),
-      count = document.getElementById('msi-count'), range = document.getElementById('msi-range');
-  function src(k) { return '/assets/img/multisensory_intelligence/slide-' + (k < 10 ? '0' : '') + k + '.jpg'; }
-  function go(k) {
-    i = Math.max(1, Math.min(N, k));
-    img.src = src(i); img.alt = 'Slide ' + i; count.textContent = i + ' / ' + N; range.value = i;
-    if (i < N) new Image().src = src(i + 1);
-  }
-  deck.querySelector('.prev').onclick = function () { go(i - 1); };
-  deck.querySelector('.next').onclick = function () { go(i + 1); };
-  range.oninput = function () { go(+range.value); };
-  deck.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); }
-  });
-  new Image().src = src(2);
-})();
-</script>
+<div class="msi-deck-links">
+  <span>Click the slide or use the arrow keys to play animations and advance.</span>
+  <a href="/assets/keynote/multisensory_intelligence/index.html" target="_blank" rel="noopener">Open full screen &#8599;</a>
+  <a href="/assets/pdf/multisensory_intelligence_slides.pdf" target="_blank" rel="noopener">PDF &#8599;</a>
+</div>
 
 <hr>
 <h3 id="modalities">Novel Sensory Modalities</h3>
